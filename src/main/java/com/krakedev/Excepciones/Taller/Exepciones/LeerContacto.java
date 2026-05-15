@@ -26,16 +26,14 @@ public class LeerContacto {
 	                numeroLinea++;
 	            }
 	            
-	            log.info("Lectura completada exitosamente. Total líneas: {}", numeroLinea - 1);
+	            log.info("Lectura completada exitosamente. Total líneas:", numeroLinea - 1);
 	            
-	        } catch (FileNotFoundException e) {
-	            // Primer catch: más específico
-	            log.error("ERROR ESPECÍFICO: El archivo no fue encontrado - {}", e.getMessage());
+	        } catch (FileNotFoundException e) {   
+	            log.error("El archivo no fue encontrado ", e.getMessage());
 	            System.out.println("No se encontró el archivo contactos.txt");
 	        } catch (IOException e) {
-	            // Segundo catch: más genérico
-	            log.error("ERROR GENERAL DE I/O: {}", e.getMessage());
-	            System.out.println("⚠️ Error al leer el archivo");
+	            log.error("ERROR GENERAL DE I/O:", e.getMessage());
+	            System.out.println("Error al leer el archivo");
 	        } finally {
 	            if (lector != null) {
 	                try {

@@ -21,17 +21,17 @@ private static final Logger log = LogManager.getLogger(GuardarContacto.class);
             escritor.write(telefono + "\n");
             escritor.write("---\n");  
             
-            log.info("Contacto guardado exitosamente: {} {} - {}", nombre, apellido, telefono);
+            log.info("Contacto guardado exitosamente:", nombre, apellido, telefono);
             
         } catch (IOException e) {
-            log.error("Error al guardar el contacto: {}", e.getMessage());
+            log.error("Error al guardar el contacto:", e.getMessage());
         } finally {
             if (escritor != null) {
                 try {
                     escritor.close();
                     log.debug("Archivo cerrado correctamente");
                 } catch (IOException e) {
-                    log.error("Error al cerrar el archivo: {}", e.getMessage());
+                    log.error("Error al cerrar el archivo:", e.getMessage());
                 }
             }
         }
